@@ -17,13 +17,17 @@ rm ${NDA_ROOT}/Prescient_status/*csv
 
 for network in Pronet Prescient
 do
-    for timepoint in baseline month_1 month_2 month_3 month_4 month_5 month_6 # month_7 month_8 month_9 month_10 month_11 month_12 month_24
+    # months 1, 3, 4, 5, 7, 8, 9, 10, and 11 are useful for act, sen, and ema data only
+    # for timepoint in baseline month_1 month_2 month_3 month_4 month_5 month_6 month_7 month_8 month_9 month_10 month_11 month_12 month_24
+    for timepoint in baseline month_2 month_6 month_12 month_24
     do
         subject_files_status_for_dpdash2.py --network $network --timepoint $timepoint
     done
 done
 
-for timepoint in baseline month_1 month_2 month_3 month_4 month_5 month_6 # month_7 month_8 month_9 month_10 month_11 month_12 month_24
+# months 1, 3, 4, 5, 7, 8, 9, 10, and 11 are useful for act, sen, and ema data only
+# for timepoint in baseline month_1 month_2 month_3 month_4 month_5 month_6 month_7 month_8 month_9 month_10 month_11 month_12 month_24
+for timepoint in baseline month_2 month_6 month_12 month_24
 do
     visit=data_${timepoint}
 
