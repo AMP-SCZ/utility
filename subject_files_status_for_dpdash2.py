@@ -507,11 +507,11 @@ def get_cnb_status():
 
     interview_date=get_value(timepoint,'chrpenn_interview_date')
     if interview_date=='':
-        return {'cnb_data':'', 'cnb_protocol':'', 'cnb_date':'', 'cnb_missing':''}
+        return {'cnb_data':'', 'cnb_protocol':'', 'cnb_date':'', 'cnb_missing':'', 'cnb_date_diff':''}
 
     if get_value(timepoint,'chrpenn_missing')=='1':
         missing_code=get_value(timepoint,'chrpenn_missing_spec')
-        return {'cnb_data':'', 'cnb_protocol':'', 'cnb_date':interview_date, 'cnb_missing':missing_code}
+        return {'cnb_data':'', 'cnb_protocol':'', 'cnb_date':interview_date, 'cnb_missing':missing_code, 'cnb_date_diff':''}
 
 
     scan_minus_consent=str_date_minus_str_date(consent_date,interview_date)
@@ -528,13 +528,27 @@ def get_cnb_status():
             dict1=json.load(f)
 
         count=0
+        max_diff=0
         for d in dict1:
-            if abs(str_date_minus_str_date(d['interview_date'],interview_date))<=30:
+            if d['session_system_status'] in ['Pending','Quit']:
+                continue
+            
+            if d['src_subject_id']!=subject:
+                continue
+            
+            diff= abs(str_date_minus_str_date(d['interview_date'],interview_date))
+            if diff<=30:
+                if diff>max_diff:
+                    max_diff=diff
                 count+=1
         
         # NOTE some subjects may have just one session
         if count>0:
             data=count
+            date_diff=max_diff
+
+    else:
+        max_diff=''
 
     # populate Protocol Followed row
     protocol=1
@@ -542,7 +556,7 @@ def get_cnb_status():
         protocol=0
 
     dict2={'cnb_data':data, 'cnb_protocol':protocol, 'cnb_date':interview_date,
-        'cnb_missing':''}
+        'cnb_missing':'','cnb_date_diff':max_diff}
 
     return dict2
 
