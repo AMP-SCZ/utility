@@ -529,9 +529,12 @@ def get_cnb_status():
 
         count=0
         max_diff=0
+        COMPLETE=False
         for d in dict1:
             if d['session_system_status'] in ['Pending','Quit']:
                 continue
+            else:
+                COMPLETE=True
             
             if d['src_subject_id']!=subject:
                 continue
@@ -549,10 +552,12 @@ def get_cnb_status():
 
     else:
         max_diff=''
+        # assign COMPLETE=True so that it cannot impact protocol flag
+        COMPLETE=True
 
     # populate Protocol Followed row
     protocol=1
-    if get_value(timepoint,f'chrpenn_complete')!='0':
+    if get_value(timepoint,f'chrpenn_complete')!='0' or COMPLETE==False:
         protocol=0
 
     dict2={'cnb_data':data, 'cnb_protocol':protocol, 'cnb_date':interview_date,
