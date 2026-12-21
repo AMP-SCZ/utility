@@ -6,7 +6,7 @@
 # === erishpc-login-001 ===
 # as sf284
 
-MAILTO="tbillah@mgb.org,ksrinivasan5@mgb.org"
+MAILTO="tbillah <at> mgb [dot] org,ksrinivasan5 <at> mgb <dot> org"
 
 # PRESCIENT real
 # determine if new and upload to REDCap
@@ -25,7 +25,7 @@ MAILTO="tbillah@mgb.org,ksrinivasan5@mgb.org"
 # === erishpc-login-002 ===
 # as sf284
 
-MAILTO=tbillah@mgb.org
+MAILTO=tbillah <at> mgb [dot] org
 
 # ProNET real
 # determine if new and shift dates
@@ -52,13 +52,13 @@ MAILTO=tbillah@mgb.org
 # run as service account
 
 # === zhpysch14.mgb.org ===
-MAILTO=tbillah@mgb.org
+MAILTO=tbillah <at> mgb [dot] org
 
 0 3 * * * /opt/eeg-qc-dash/backup_scores.cron /data/eegqc/
 0 0 * * * rsync -a /data/eegqc/.scores.pkl --rsync-path=/apps/software/rsync/3.4.1-GCCcore-13.3.0/bin/rsync eris2n8.research.partners.org:/data/predict1/data_from_nda/
 
 # === zn-eeg ====
-MAILTO=tbillah@mgb.org
+MAILTO=tbillah <at> mgb [dot] org
 
 0 3 * * * /opt/eeg-qc-dash/backup_scores.cron /data/eegqc/
 0 0 * * * rsync -a /data/eegqc/.scores.pkl --rsync-path=/apps/software/rsync/3.4.1-GCCcore-13.3.0/bin/rsync eris2n8.research.partners.org:/data/predict2/
