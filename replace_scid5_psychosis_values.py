@@ -101,6 +101,8 @@ def main():
 
     if WRITE:
         # compare(df,df1,dfdict)
+        # optionally, remove beginning and trailing w/ spaces from cells
+        df1= df1.apply(lambda col: col.str.strip())
         df1.to_csv(filename, index=False)
 
 
