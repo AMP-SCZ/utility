@@ -38,6 +38,7 @@ fi
 
 rename_RPMS_vars.py $INCOMING ${datestamp}.csv && \
 replace_RPMS_values.py $INCOMING ${datestamp}.csv && \
+replace_scid5_psychosis_values.py -i $INCOMING/PrescientStudy_Prescient_scid5_psychosis_mood_substance_abuse_${datestamp}.csv -d /var/lib/prescient/utility/yale-real/ && \
 rpms_psychs_partition.py $INCOMING ${datestamp}.csv && \
 convert_cbc_units.py $INCOMING ${datestamp}.csv && \
 rm $INCOMING/.complete_* && \

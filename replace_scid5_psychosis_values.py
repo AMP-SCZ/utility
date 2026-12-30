@@ -101,6 +101,10 @@ def main():
 
     if WRITE:
         # compare(df,df1,dfdict)
+        # optionally, remove beginning and trailing w/ spaces from cells
+        df1= df1.map(lambda v: v.strip() if isinstance(v, str) else v)
+        # optionally, remove \t, \n, spaces from cells
+        df1= df1.replace(r"\s+", " ", regex=True)
         df1.to_csv(filename, index=False)
 
 
